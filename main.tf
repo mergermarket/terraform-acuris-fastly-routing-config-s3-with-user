@@ -60,26 +60,3 @@ resource "aws_secretsmanager_secret_version" "secret_access_key" {
   secret_id     = aws_secretsmanager_secret.secret_access_key.id
   secret_string = aws_iam_access_key.key.secret
 }
-
-data "aws_secretsmanager_secret_version" "access_key_id" {
-  secret_id = aws_secretsmanager_secret.access_key_id.id
-
-  depends_on = [aws_secretsmanager_secret_version.access_key_id]
-}
-
-data "aws_secretsmanager_secret_version" "secret_access_key" {
-  secret_id = aws_secretsmanager_secret.secret_access_key.id
-
-  depends_on = [aws_secretsmanager_secret_version.secret_access_key]
-}
-
-module "acuris_assets_config" {
-  source = "mergermarket/fastly-routing-config-s3/acuris"
-
-  vcl_recv_condition    = var.vcl_recv_condition
-  backend_name          = var.backend_name
-  s3_bucket_name        = var.s3_bucket_name
-  aws_access_key_id     = data.aws_secretsmanager_secret_version.access_key_id.secret_string
-  aws_secret_access_key = data.aws_secretsmanager_secret_version.secret_access_key.secret_string
-}
-
