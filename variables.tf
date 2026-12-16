@@ -1,13 +1,3 @@
-variable "vcl_recv_condition" {
-  description = "boolean condition to use to select the backend in vcl_recv"
-  type        = string
-}
-
-variable "backend_name" {
-  description = "Identifier for the backend"
-  type        = string
-}
-
 variable "s3_bucket_name" {
   description = "The name of the S3 bucket"
   type        = string
@@ -18,3 +8,16 @@ variable "user_name" {
   type        = string
 }
 
+# DEPRECATED, no longer used. Fastly is gone: this module no longer generates any VCL. Kept (optional) only so that
+# callers can bump to this version without editing their arguments in the same step; remove them from your call.
+variable "vcl_recv_condition" {
+  description = "DEPRECATED - ignored"
+  type        = string
+  default     = null
+}
+
+variable "backend_name" {
+  description = "DEPRECATED - ignored"
+  type        = string
+  default     = null
+}

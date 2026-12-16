@@ -22,14 +22,14 @@ def assert_resource_changes(testname, resource_changes):
 
 
 def test_resources(plan_runner):
-    os.environ.update({'FASTLY_API_KEY': 'querty'})
     plan, modules = plan_runner(
         FIXTURES_DIR,
-        defaults_vcl_recv_condition="test-cond",
-        defaults_backend_name="test-backend",
         defaults_s3_bucket_name="test-bucket",
         defaults_user_name="test-bucket")
 
-    assert len(modules) == 9
+    # IAM user, access key, user policy, 2 secrets and 2 secret versions
+    assert len(modules) == 7
+    # Fastly is decoupled: nothing in the plan may reference it
+    assert 'fastly' not in json.dumps(plan.resource_changes).lower()
     assert_resource_changes_action(plan.resource_changes,'create', 7)
     assert_resource_changes('default', plan.resource_changes)
